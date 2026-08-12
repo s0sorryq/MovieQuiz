@@ -1,13 +1,6 @@
-//
-//  QuestionFactoryProtocol.swift
-//  MovieQuiz
-//
-//  Created by Максим on 7/26/26.
-//
-
 import Foundation
 
 protocol QuestionFactoryProtocol {
+    func loadData()
     func requestNextQuestion()
-    func setup(delegate: QuestionFactoryDelegate)
 }
