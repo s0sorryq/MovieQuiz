@@ -22,10 +22,20 @@ struct MoviesLoader: MoviesLoading {
             case .success(let data):
                 do {
                     let mostPopularMovies = try JSONDecoder().decode(MostPopularMovies.self, from: data)
+                    
+                    if mostPopularMovies.errorMessage.isEmpty == false {
+                        throw NSError(
+                            domain: "MoviesLoader",
+                            code: 0,
+                            userInfo: [NSLocalizedDescriptionKey: mostPopularMovies.errorMessage]
+                        )
+                    }
+                    
                     handler(.success(mostPopularMovies))
                 } catch {
                     handler(.failure(error))
                 }
+                
             case .failure(let error):
                 handler(.failure(error))
             }
