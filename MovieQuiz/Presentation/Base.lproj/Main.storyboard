@@ -102,17 +102,23 @@
                                     </stackView>
                                 </subviews>
                             </stackView>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="42B-8F-Tm1">
+                                <rect key="frame" x="197" y="438" width="20" height="20"/>
+                            </activityIndicatorView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" name="YP Black"/>
                         <constraints>
+                            <constraint firstItem="42B-8F-Tm1" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="1HW-yr-MDp"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="top" secondItem="9PX-4S-4AR" secondAttribute="top" constant="10" id="T2M-xn-dVJ"/>
                             <constraint firstItem="9PX-4S-4AR" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="Zhu-E7-RL8"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="9PX-4S-4AR" secondAttribute="trailing" constant="20" id="aJn-nl-rVe"/>
+                            <constraint firstItem="42B-8F-Tm1" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="pah-1K-FSi"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="9PX-4S-4AR" secondAttribute="bottom" id="xB1-u1-M5h"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="activityIndicator" destination="42B-8F-Tm1" id="K9W-Mp-UIq"/>
                         <outlet property="counterLabel" destination="fOW-R2-wyN" id="7f0-Vw-lEf"/>
                         <outlet property="imageView" destination="09y-EP-mo1" id="ov2-R8-qb1"/>
                         <outlet property="textLabel" destination="Qmf-Xo-eKf" id="mKU-cT-bCP"/>
