@@ -11,6 +11,10 @@ final class QuestionFactory: QuestionFactoryProtocol {
         self.delegate = delegate
     }
     
+    func setup(delegate: QuestionFactoryDelegate) {
+        self.delegate = delegate
+    }
+    
     func loadData() {
         moviesLoader.loadMovies { [weak self] result in
             DispatchQueue.main.async {

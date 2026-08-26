@@ -6,7 +6,11 @@ protocol MoviesLoading {
 
 struct MoviesLoader: MoviesLoading {
     // MARK: - NetworkClient
-    private let networkClient = NetworkClient()
+    private let networkClient: NetworkRouting
+    
+    init(NetworkClient: NetworkRouting = NetworkClient()) {
+        self.networkClient = NetworkClient
+    }
     
     // MARK: - URL
     private var mostPopularMoviesUrl: URL {
