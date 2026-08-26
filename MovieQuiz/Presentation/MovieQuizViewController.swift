@@ -20,7 +20,21 @@ final class MovieQuizViewController: UIViewController, MovieQuizViewControllerPr
         imageView.layer.masksToBounds = true
         
         alertPresenter = AlertPresenter(viewController: self)
-        presenter = MovieQuizPresenter(viewController: self)
+        
+        let statisticService = StatisticService()
+        let questionFactory = QuestionFactory(
+            moviesLoader: MoviesLoader(),
+            delegate: nil
+        )
+        
+        presenter = MovieQuizPresenter(
+            viewController: self,
+            questionFactory: questionFactory,
+            statisticService: statisticService
+        )
+        
+        questionFactory.setup(delegate: presenter)
+        presenter.viewDidLoad()
     }
     
     // MARK: - Methods for Presenter

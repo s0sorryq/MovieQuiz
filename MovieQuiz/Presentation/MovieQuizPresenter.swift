@@ -13,19 +13,23 @@ final class MovieQuizPresenter: QuestionFactoryDelegate {
     private var currentQuestionIndex = 0
     private var correctAnswers = 0
     private var currentQuestion: QuizQuestion?
-    private var questionFactory: QuestionFactoryProtocol?
-    private weak var viewController: MovieQuizViewControllerProtocol?
-    private let statisticService: StatisticServiceProtocol = StatisticService()
     
-    init(viewController: MovieQuizViewControllerProtocol) {
+    private var questionFactory: QuestionFactoryProtocol?
+    private let statisticService: StatisticServiceProtocol
+    private weak var viewController: MovieQuizViewControllerProtocol?
+    
+    init(
+        viewController: MovieQuizViewControllerProtocol,
+        questionFactory: QuestionFactoryProtocol,
+        statisticService: StatisticServiceProtocol
+    ) {
         self.viewController = viewController
-        
-        questionFactory = QuestionFactory(
-            moviesLoader: MoviesLoader(),
-            delegate: self
-        )
-        
-        viewController.showLoadingIndicator()
+        self.questionFactory = questionFactory
+        self.statisticService = statisticService
+    }
+    
+    func viewDidLoad() {
+        viewController?.showLoadingIndicator()
         questionFactory?.loadData()
     }
     
@@ -60,14 +64,12 @@ final class MovieQuizPresenter: QuestionFactoryDelegate {
     
     private func proceedWithAnswer(isYes: Bool) {
         guard let currentQuestion else { return }
-        
         let isCorrect = (isYes == currentQuestion.correctAnswer)
         proceedWithAnswer(isCorrect: isCorrect)
     }
     
     private func proceedWithAnswer(isCorrect: Bool) {
         didAnswer(isCorrectAnswer: isCorrect)
-        
         viewController?.highlightImageBorder(isCorrectAnswer: isCorrect)
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
@@ -122,15 +124,11 @@ final class MovieQuizPresenter: QuestionFactoryDelegate {
         
         let bestGame = statisticService.bestGame
         
-        let currentGameResultLine = "Ваш результат: \(correctAnswers)/\(questionsAmount)"
-        let totalPlaysCountLine = "Количество сыгранных квизов: \(statisticService.gamesCount)"
-        let bestGameInfoLine = "Рекорд: \(bestGame.correct)/\(bestGame.total) (\(bestGame.date.dateTimeString))"
-        let averageAccuracyLine = "Средняя точность: \(String(format: "%.2f", statisticService.totalAccuracy))%"
-        
         return [
-            currentGameResultLine,
-            totalPlaysCountLine,
-            bestGameInfoLine,
-            averageAccuracyLine].joined(separator: "\n")
+            "Ваш результат: \(correctAnswers)/\(questionsAmount)",
+            "Количество сыгранных квизов: \(statisticService.gamesCount)",
+            "Рекорд: \(bestGame.correct)/\(bestGame.total) (\(bestGame.date.dateTimeString))",
+            "Средняя точность: \(String(format: "%.2f", statisticService.totalAccuracy))%"
+        ].joined(separator: "\n")
     }
 }
